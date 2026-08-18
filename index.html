@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Webtoon Animado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CONTENEDOR PRINCIPAL DEL COMIC -->
+  <main class="webtoon-container">
+    
+    <!-- MUSICA DE FONDO -->
+    <section class="panel">
+      <div class="audio-control-top">
+        <img 
+          id="musicBtn" 
+          src="img/music.jpg" 
+          alt="Reproducir música" 
+          class="custom-audio-btn"
+          onclick="toggleMusic()"
+        >
+      </div>
+    </section>
+
+    <!-- Elemento de audio -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="img/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Vineta 1: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta1.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 2: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta2.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+     <!-- Vineta 3: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta3.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+     <!-- Vineta 4: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta4.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+     <!-- Vineta 5: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta5.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 6: GIF Animado -->
+    <section class="panel">
+      <img src="img/viñeta-6-7-gif.gif" alt="Onomatopeya de impacto" loading="lazy">
+    </section>
+
+    <!-- Vineta 8: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta8.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 9: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta9.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 10: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta10.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 11: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta11.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 12: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta12.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+     <!-- Vineta 13: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta-13.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 14: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta14.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 15: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta15.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+    <!-- Vineta 16: Estatica -->
+    <section class="panel">
+      <img src="img/viñeta16.jpg" alt="Escena inicial 2" loading="eager">
+    </section>
+
+      <!-- VInETA DE VIDEO LOCAL (Auto-reproducible al ser visible) -->
+    <section class="panel">
+      <video 
+        id="webtoonVideo" 
+        class="webtoon-video" 
+        playsinline 
+        loop 
+        preload="metadata"
+      >
+        <source src="img/nombre_del_archivo_del_video.mp4" type="video/mp4">
+    
+      </video>
+    </section>
+
+  </main>
+
+  <!-- SCRIPTS DEL PROYECTO -->
+  <script>
+    /* 1. SCRIPT DE MUSICA DE FONDO */
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+
+    const imgPlay = 'img/nombre_del_archivo_del_boton_de_musica.jpg';
+    const imgPause = 'img/nombre_del_archivo_del_boton_de_musica.jpg'; 
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(() => {
+          btn.src = imgPause;
+          btn.classList.add('playing');
+        }).catch(error => {
+          console.log("Error al reproducir audio:", error);
+        });
+      } else {
+        music.pause();
+        btn.src = imgPlay;
+        btn.classList.remove('playing');
+      }
+    }
+
+    /* 2. SCRIPT AUTO-REPRODUCCION DE VIDEO AL HACER SCROLL */
+    const video = document.getElementById('webtoonVideo');
+
+    // Configuracion del detector de visibilidad
+    const observerOptions = {
+      root: null,
+      threshold: 0.5 // Se activa cuando al menos el 50% del video entra en pantalla
+    };
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // El video es visible: reproducir
+          video.play().catch(err => console.log("Autoplay bloqueado:", err));
+        } else {
+          // El video salió de la pantalla: pausar para ahorrar recursos
+          video.pause();
+        }
+      });
+    }, observerOptions);
+
+    if (video) {
+      videoObserver.observe(video);
+    }
+  </script>
+
+</body>
+</html>
